@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables and secrets
+.env
+*.env
+config.js
+
+# API keys - IMPORTANT: Don't commit files with real API keys!
+# Review script.js files before committing - they may contain your API keys
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build outputs
+dist/
+build/
+*.exe
+
+# Temporary files
+*.tmp
+*.temp
