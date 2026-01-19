@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playground — HTML + CSS + JS</title>
+    <meta name="description" content="A pleasant HTML/CSS/JS playground: theme toggle, counter, todo list, and live preview." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="bg"></div>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div>
+          <h1 class="title">HTML + CSS + JS Playground</h1>
+          <p class="subtitle">Theme toggle, counter, todo list (saved), and a live preview.</p>
+        </div>
+
+        <div class="topbar__actions">
+          <button id="themeBtn" class="btn btn--secondary" type="button" aria-pressed="false">
+            Toggle theme
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card__head">
+          <h2>Counter</h2>
+          <p class="muted">A simple state demo with buttons + keyboard shortcuts.</p>
+        </div>
+
+        <div class="counter">
+          <button id="decBtn" class="btn btn--ghost" type="button" aria-label="Decrease counter">−</button>
+          <div class="counter__value" aria-live="polite">
+            <span id="countValue">0</span>
+          </div>
+          <button id="incBtn" class="btn" type="button" aria-label="Increase counter">+</button>
+        </div>
+
+        <div class="row row--wrap">
+          <button id="resetBtn" class="btn btn--danger" type="button">Reset</button>
+          <p class="hint">
+            Shortcuts: <kbd>+</kbd>/<kbd>=</kbd> to add, <kbd>-</kbd> to subtract, <kbd>r</kbd> to reset.
+          </p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__head">
+          <h2>Todo</h2>
+          <p class="muted">Click an item to mark done. Saved in your browser.</p>
+        </div>
+
+        <form id="todoForm" class="row row--wrap" autocomplete="off">
+          <label class="field">
+            <span class="field__label">New item</span>
+            <input
+              id="todoInput"
+              class="input"
+              type="text"
+              placeholder="e.g., Learn DOM events"
+              maxlength="80"
+              required
+            />
+          </label>
+
+          <button class="btn" type="submit">Add</button>
+          <button id="clearDoneBtn" class="btn btn--ghost" type="button">Clear done</button>
+        </form>
+
+        <ul id="todoList" class="list" aria-live="polite"></ul>
+        <p id="todoEmpty" class="muted" hidden>No items yet — add one above.</p>
+      </section>
+
+      <section class="card">
+        <div class="card__head">
+          <h2>Live preview</h2>
+          <p class="muted">Type below; JS updates the preview in real time.</p>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Say something</span>
+          <textarea id="liveText" class="textarea" rows="4" placeholder="Hello!">Hello!</textarea>
+        </label>
+
+        <div class="preview" role="status" aria-live="polite">
+          <span class="preview__label">Preview:</span>
+          <span id="previewOut" class="preview__out">Hello!</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <small>
+        Built as a quick demo. Data stays on your machine via <code>localStorage</code>.
+      </small>
+    </footer>
+
+    <script src="main.js" defer></script>
+  </body>
+</html>

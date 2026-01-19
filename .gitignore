@@ -8,7 +8,7 @@ package-lock.json
 config.js
 
 # API keys - IMPORTANT: Don't commit files with real API keys!
-# Review script.js files before committing - they may contain your API keys
+api testing/script.js
 
 # Logs
 *.log

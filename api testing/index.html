@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime AI Discussion Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1 class="logo">🎌 Anime AI Hub</h1>
+        <p class="tagline">Discover anime and discuss them with AI</p>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- Left Panel: Anime Search & Discovery -->
+      <section class="anime-panel">
+        <div class="panel-header">
+          <h2>Search Anime</h2>
+          <div class="search-box">
+            <input 
+              type="text" 
+              id="animeSearch" 
+              placeholder="Search for anime (e.g., Attack on Titan, One Piece)..."
+              autocomplete="off"
+            >
+            <button id="searchBtn" class="btn-search">🔍</button>
+          </div>
+        </div>
+
+        <div id="loadingIndicator" class="loading" style="display: none;">
+          <div class="spinner"></div>
+          <p>Searching...</p>
+        </div>
+
+        <div id="animeResults" class="anime-results"></div>
+
+        <div id="selectedAnime" class="selected-anime" style="display: none;">
+          <div class="selected-header">
+            <button id="closeSelected" class="btn-close">×</button>
+            <h3 id="selectedTitle"></h3>
+          </div>
+          <div class="selected-content">
+            <img id="selectedImage" src="" alt="" class="selected-poster">
+            <div class="selected-info">
+              <p id="selectedSynopsis" class="synopsis"></p>
+              <div class="selected-meta">
+                <span id="selectedScore" class="score"></span>
+                <span id="selectedEpisodes" class="episodes"></span>
+                <span id="selectedStatus" class="status"></span>
+              </div>
+              <button id="startChatBtn" class="btn-chat">💬 Start AI Discussion</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: AI Chat -->
+      <section class="chat-panel">
+        <div class="chat-header">
+          <h2>AI Discussion</h2>
+          <div id="currentShow" class="current-show"></div>
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+          <div class="welcome-message">
+            <p>👋 Welcome! Search for an anime and click "Start AI Discussion" to begin.</p>
+            <p>The AI can analyze characters, themes, and help you explore the show in depth.</p>
+          </div>
+        </div>
+
+        <div class="chat-input-container">
+          <div id="chatInputWrapper" class="chat-input-wrapper" style="display: none;">
+            <textarea 
+              id="chatInput" 
+              placeholder="Ask about characters, themes, plot, or anything else..."
+              rows="2"
+            ></textarea>
+            <button id="sendBtn" class="btn-send">Send</button>
+          </div>
+          <div id="noAnimeSelected" class="no-anime-hint">
+            Select an anime to start chatting
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
